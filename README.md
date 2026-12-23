@@ -1,7 +1,5 @@
-# Presentaciones · Bahía 79
+# Bahía 79 Apartasuite
 
-![Portada](portada.jpg)
+Presentación animada del hotel: suites, terraza y la vista a la bahía en Manga, Cartagena.
 
-Las tres presentaciones de la masterclass BeGrow: Camilo, Deibys y David.
-
-👉 https://bahia79apartasuite-afk.github.io/presentaciones/
+Ver: https://bahia79apartasuite-afk.github.io/presentaciones/
