@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Presentación · Bahía 79</title><meta name="robots" content="noindex">
+<script>window.LOGO79=new URL('logo.png',location.href).href;
+/* las direcciones #lámina deben quedarse en esta página aunque los recursos vengan de otra */
+const rs=history.replaceState.bind(history);history.replaceState=(a,b,u)=>{try{const s=String(u);rs(a,b,s[0]==='#'?location.href.split('#')[0]+s:s[0]==='/'?location.origin+s:u)}catch{}}</script>
+<base href="https://begrowteam.github.io/be-masterclass/">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;1,600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>html,body{margin:0;background:#14181B}</style></head><body>
+<svg width="0" height="0" style="position:absolute"><filter id="rug"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="3"/><feDisplacementMap in="SourceGraphic" scale="9"/></filter><filter id="rug2"><feTurbulence type="fractalNoise" baseFrequency=".004 .05" numOctaves="3" seed="7"/><feDisplacementMap in="SourceGraphic" scale="160"/></filter></svg>
+<div id="esc"><div id="fondo"><div class="foco"></div><div class="uni a"></div><div class="uni b"></div><div class="g gv"></div><div class="g gv"></div><div class="g gh"></div><div class="g gh"></div><div class="g gp"></div><div class="g gp"></div><div class="g gp"></div><div class="g gp"></div></div>
+<div id="lams"></div><div id="bar"></div><div id="be"><img alt="Bahía 79"></div><div id="prog"></div></div>
+<div id="tele"><div class="asa"></div></div><div id="gri"></div><div id="ctl"></div>
+<script>
+/* contenido de la masterclass, vestido con la marca de Bahía 79: negro #14181B, dorado #C9A24B, crema #F6F3EC y Poppins */
+document.querySelector('#be img').src=LOGO79;
+const C79=[['ea5228','c9a24b'],['ff7a50','dfc07b'],['c9421d','a67c2e'],['bb4220','a67c2e'],['ff6a2b','d6b05c'],['ffb08f','ead6a6'],['ff9a6b','dcbf80'],['ff8a5c','dcbf80'],['7c3a23','6b5425'],['fff2e6','f6f3ec'],['fffaf3','faf7f0'],['111112','14181b'],['0c0c0d','101316'],['0b0b0c','101316'],['08080a','14181b']];
+const viste=t=>{for(const[a,b]of C79)t=t.replace(new RegExp('#'+a,'gi'),'#'+b);t=t.replace(/#([0-9a-f]{6})(?=([0-9a-f]{2})?\b)/gi,(m,x)=>{const[r,g,b]=[0,2,4].map(i=>parseInt(x.substr(i,2),16)),M=Math.max(r,g,b),n=Math.min(r,g,b),d=M-n;if(M!==r||!d||d/M<.4)return m;const h=60*(g-b)/d;if(h<8||h>33)return m;/* naranja que quede: mismo brillo, tono dorado */const l=M/223;return'#'+[201,162,75].map(c=>Math.min(255,Math.round(c*l*1.1)).toString(16).padStart(2,'0')).join('')});return t.replace(/rgba\(234, ?82, ?40/g,'rgba(201,162,75').replace(/rgba\(255, ?1[67]0, ?120/g,'rgba(232,205,150')};
+const letra=t=>t.replace(/(["']?)(Inter Tight|Montserrat|Barlow Condensed|Lora|Playfair Display|Anton|Inter)\1(?=[,;}\s])/g,'Poppins');
+/* sobre dorado, letra negra para que se lea */
+const contraste=t=>t.replace(/\{([^{}]*)\}/g,(m,c)=>/background(-color)?:\s*(var\(--o\)|#c9a24b)(?![0-9a-f])/i.test(c)?'{'+c.replace(/(^|;)color:\s*(#fff(fff)?|var\(--fg\))\b/i,'$1color:#14181B')+'}':m);
+const pide=f=>fetch(f+'?r='+Math.floor(Date.now()/6e5)).then(r=>{if(!r.ok)throw 0;return r.text()});
+Promise.all(['laminas.css','laminas-propias.css','iconos.js','laminas-datos.js','voz.js','laminas.js'].map(pide)).then(([a,b,...js])=>{
+ const s=document.createElement('style');s.textContent=contraste(letra(viste(a+'\n'+b)))+'\n#be{background:none!important;box-shadow:none!important;border-radius:0!important;width:150px!important;height:auto!important}#be img{width:100%!important;height:auto!important;filter:brightness(0) invert(1) drop-shadow(0 1px 6px #0009)}video[data-peli],video[data-src*="img/3d"],video[src*="img/3d"]{filter:hue-rotate(27deg) saturate(.72)!important}.qr h1{font-size:112px!important}.player h1{font-size:104px!important}.esc1 small{font-size:29px!important}.pasos .filas .cmd{margin-top:9px!important;padding-top:11px!important;padding-bottom:11px!important}.qr h3{font-size:54px!important}.pg,.pg *{color:#14181B!important;text-shadow:none!important}.pg img{filter:brightness(0)!important}#ctl a,#ctl #ba,#ctl #bv,#ctl #br,#ctl #bt{display:none!important}';document.head.append(s);
+ for(const t of js){const e=document.createElement('script');e.textContent=viste(t);document.body.append(e)}
+}).catch(()=>{document.body.insertAdjacentHTML('beforeend','<p style="position:fixed;inset:0;display:grid;place-items:center;color:#F6F3EC;font:500 18px Poppins,sans-serif;margin:0;padding:30px;text-align:center">No se pudo cargar la presentación. Revise el internet y recargue la página.</p>')});
+</script></body></html>
