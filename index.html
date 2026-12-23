@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Presentaciones · Bahía 79</title><meta name="robots" content="noindex">
+<meta name="description" content="Las tres presentaciones de la masterclass: Camilo, Deibys y David.">
+<meta property="og:type" content="website"><meta property="og:title" content="Presentaciones · Bahía 79"><meta property="og:description" content="Las tres presentaciones de la masterclass: Camilo, Deibys y David."><meta property="og:url" content="https://bahia79apartasuite-afk.github.io/presentaciones/"><meta property="og:image" content="https://bahia79apartasuite-afk.github.io/presentaciones/portada.jpg?v=1"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<style>:root{--o:#ea5228}*{box-sizing:border-box}body{margin:0;background:#08080a;color:#f4f4f5;font-family:"Segoe UI",system-ui,-apple-system,sans-serif}
+html{scroll-behavior:smooth}
+.po{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:8vw;background:radial-gradient(circle at 82% 30%,#5a1d0c 0,transparent 46%)}
+.po p{margin:0}.ma{font-weight:600;letter-spacing:.02em;color:#c9c9ce;margin-bottom:22px!important}
+h1{font-size:clamp(46px,11vw,150px);line-height:.95;letter-spacing:-.045em;margin:0 0 24px;font-weight:800}h1 em{font-style:normal;color:var(--o)}
+.po .s{font-size:clamp(18px,2.2vw,27px);color:#b9b9c0;max-width:30em;line-height:1.45}
+.bt{display:inline-block;align-self:flex-start;margin-top:36px;background:var(--o);color:#fff;text-decoration:none;font-weight:700;font-size:18px;padding:16px 28px;border-radius:99px}
+main{padding:9vw 8vw}h2{font-size:clamp(30px,4.5vw,56px);letter-spacing:-.03em;margin:0 0 34px}
+.li button{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:grid;grid-template-columns:1fr auto;gap:6px 24px;align-items:center;padding:30px 0;border-top:1px solid #2b2b31}.li button:last-child{border-bottom:1px solid #2b2b31}
+.li b{font-size:clamp(24px,3.6vw,44px);letter-spacing:-.025em}.li span{grid-column:1;color:#a5a5ad;font-size:17px}.li i{grid-row:1/3;grid-column:2;font-style:normal;font-weight:700;color:#fff;background:#1e1e23;border-radius:99px;padding:12px 20px}.li button:hover i,.li button:focus-visible i{background:var(--o)}.li button:focus-visible{outline:2px solid var(--o);outline-offset:4px}
+.no{color:#a5a5ad;line-height:1.6;margin-top:30px}
+#v{position:fixed;inset:0;display:none;flex-direction:column;background:#08080a;z-index:9}#v.si{display:flex}#v iframe{flex:1;width:100%;border:0}
+#v div{display:flex;gap:6px;padding:9px 12px;align-items:center;border-bottom:1px solid #2b2b31}#v button{font:600 14px inherit;font-family:inherit;border:0;border-radius:99px;padding:10px 14px;background:#1e1e23;color:#fff;cursor:pointer}#v button.on{background:var(--o)}#ce{margin-right:auto}
+</style></head><body>
+<section class="po"><p class="ma">Bahía 79 Apartasuite</p><h1>Presen&shy;<em>taciones</em></h1><p class="s">Las tres charlas de la masterclass BeGrow del 22 de diciembre, en un solo lugar.</p><a class="bt" href="#ver">Ver las presentaciones</a></section>
+<main id="ver"><h2>Elija una</h2><div class="li">
+<button data-p="camilo"><b>Del chat al producto</b><span>Camilo Zambrano</span><i>Abrir</i></button>
+<button data-p="deibys"><b>Dirijo mis negocios con Claude</b><span>Deibys Robles</span><i>Abrir</i></button>
+<button data-p="david"><b>La oficina sin empleados</b><span>David Quiñonez</span><i>Abrir</i></button></div>
+<p class="no">En computador, avance con las flechas del teclado. En celular, deslice con el dedo y gire la pantalla para verlas más grandes.</p></main>
+<div id="v"><div><button id="ce">Volver</button><button data-p="camilo">Camilo</button><button data-p="deibys">Deibys</button><button data-p="david">David</button></div></div>
+<script>
+const v=document.getElementById('v'),N=['camilo','deibys','david'];
+function pinta(){const p=location.hash.slice(1);v.querySelector('iframe')?.remove();const si=N.includes(p);v.classList.toggle('si',si);document.body.style.overflow=si?'hidden':'';if(!si)return;
+ v.querySelectorAll('[data-p]').forEach(b=>b.classList.toggle('on',b.dataset.p===p));const f=document.createElement('iframe');f.allow='fullscreen';f.title='Presentación';f.src='https://begrowteam.github.io/be-masterclass/laminas.html?p='+p;f.onload=()=>f.focus();v.append(f)}
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>location.hash=b.dataset.p);document.getElementById('ce').onclick=()=>location.hash='ver';addEventListener('hashchange',pinta);pinta();
+</script></body></html>
